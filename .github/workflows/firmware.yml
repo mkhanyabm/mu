@@ -9,7 +9,7 @@ on:
     inputs:
       device:
         description: Device from DEVICES in Platform/Features.py
-        default: j414s
+        default: j516m
       without:
         description: Space-separated features to turn off
         default: ''
@@ -35,7 +35,7 @@ jobs:
 
       - name: Build and seal
         env:
-          DEVICE: ${{ github.event.inputs.device || 'j414s' }}
+          DEVICE: ${{ github.event.inputs.device || 'j516m' }}
           WITHOUT: ${{ github.event.inputs.without }}
           # mu-build otherwise writes to a sibling of the checkout, which is
           # outside the workspace and therefore invisible to upload-artifact.
@@ -48,7 +48,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: mu-firmware-${{ github.event.inputs.device || 'j414s' }}
+          name: mu-firmware-${{ github.event.inputs.device || 'j516m' }}
           # mu-build seals into <output root>/<config>/<commit>/artifacts.
           path: |
             build-out/**/artifacts/*.fd
